@@ -28,8 +28,15 @@ class LoginController extends Controller
             'password' => $request->input('password'),
         ];
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+
+            /** @var User $user */
+            $user = Auth::user();
+            $user->tokens()->where('name', 'web_admin_token')->delete();
+            $token = $user->createToken('web_admin_token')->plainTextToken;
+            $request->session()->put('api_token', $token);
+
             return redirect()->route('admin.home');
         } else {
             $request->session()->flash('error', 'email atau password salah wok');
@@ -37,8 +44,32 @@ class LoginController extends Controller
         }
     }
 
+public function actionLogin(Request $request)
+{
+    $credentials = [
+        'email' => $request->input('email'),
+        'password' => $request->input('password'),
+    ];
+
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
+        /** @var User $user */
+        $user = Auth::user();
+        $user->tokens()->where('name', 'web_admin_token')->delete();
+        $token = $user->createToken('web_admin_token')->plainTextToken;
+        Session::put('api_token', $token);
+        return redirect()->route('admin.home');
+
+    }
+}
+
     public function logout(Request $request)
     {
+        if (Auth::check()){
+            /** @var User $user */
+            $user = Auth::user();
+            $user->tokens()->where('name', 'web_admin_token')->delete();
+        }
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

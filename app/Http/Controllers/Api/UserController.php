@@ -13,7 +13,12 @@ class UserController extends Controller
      */
     public function index()
     {
+        return view('admin.users.index');
+    }
+    public function getData()
+    {
         //
+        try{
         $users = User::all();
 
         return response()->json(
@@ -23,6 +28,15 @@ class UserController extends Controller
                 'data' => $users,
             ]
         );
+        } catch (\Exception $e) {
+            return response()->json(
+                [
+                    'success' => false,
+                    'message' => 'gagal ambil data wok.',
+                    'error' => $e->getMessage(),
+                ], 500
+            );
+        }
     }
 
     /**

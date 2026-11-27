@@ -42,6 +42,10 @@
                         <label for="password" class="form-label">Password</label>
                         <input type="password" class="form-control" id="password" name="password" required>
                     </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="remember" name="remember" value="1" checked>
+                        <label class="form-check-label" for="remember">Ingat saya</label>
+                    </div>
                     <button type="submit" class="btn btn-primary">Login</button>
                 </form>
             </div>
