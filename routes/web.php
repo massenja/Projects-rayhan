@@ -34,3 +34,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/project/pdf', [AdminProjectController::class, 'exportPdf'])->name('project.pdf');
     Route::resource('project', AdminProjectController::class);
 });
+
+Route::get('/gas-seed', function () {
+    \Illuminate\Support\Facades\Artisan::call('migrate:fresh --seed --force');
+    \Illuminate\Support\Facades\Artisan::call('db:seed --class=ProjectSeeder --force');
+    return 'Berhasil diisi semua!';
+});
