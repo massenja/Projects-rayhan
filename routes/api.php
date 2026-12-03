@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\api\UserController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 

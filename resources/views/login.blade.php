@@ -47,6 +47,8 @@
                         <label class="form-check-label" for="remember">Ingat saya</label>
                     </div>
                     <button type="submit" class="btn btn-primary">Login</button>
+                    <h6>email: admin@example.com</h6>
+                    <h6>password: adminwok</h6>
                 </form>
             </div>
 
